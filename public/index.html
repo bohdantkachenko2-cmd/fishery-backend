@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рибальський причал</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <h1>Рибальський причал</h1>
+    <p>Інформаційна система рибного ремесла та обліку улову</p>
+</header>
+
+<main>
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value" id="stat-count">0</span>
+            <span class="stat-label">Усього записів</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="stat-avg">0 кг</span>
+            <span class="stat-label">Середня вага</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="stat-max">0 кг</span>
+            <span class="stat-label">Максимальна вага</span>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Додати улов</h2>
+        <form id="catch-form" class="form-grid">
+            <input type="text" id="species" placeholder="Вид риби" required>
+            <select id="water_body_id" required></select>
+            <input type="text" id="gear" placeholder="Снасть" required>
+            <input type="number" id="avg_weight_kg" step="0.1" min="0.1" placeholder="Вага, кг" required>
+            <input type="text" id="season" placeholder="Сезон">
+            <input type="date" id="caught_date">
+            <button type="submit" class="btn">Додати</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="toolbar">
+            <input type="search" id="search-input" placeholder="Пошук...">
+            <button type="button" id="clear-btn" class="btn btn-danger">Очистити</button>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Вид риби</th>
+                <th>Водойма</th>
+                <th>Снасть</th>
+                <th>Вага</th>
+                <th>Сезон</th>
+                <th>Дата</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="catches-body"></tbody>
+        </table>
+    </section>
+</main>
+
+<script type="module" src="/client.js"></script>
+</body>
+</html>
